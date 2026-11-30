@@ -32,6 +32,16 @@ func TestParseLastWins(t *testing.T) {
 	}
 }
 
+func TestParseValueWithEquals(t *testing.T) {
+	m, err := Parse(strings.NewReader("URL=http://x/?a=b&c=d\n"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got, want := m["URL"], "http://x/?a=b&c=d"; got != want {
+		t.Fatalf("URL = %q, want %q", got, want)
+	}
+}
+
 func TestInt(t *testing.T) {
 	m := map[string]string{"N": "42"}
 	if got := Int(m, "N", 7); got != 42 {

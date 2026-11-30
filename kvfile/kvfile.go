@@ -23,11 +23,11 @@ func Parse(r io.Reader) (map[string]string, error) {
 		if line == "" || strings.HasPrefix(line, "#") {
 			continue
 		}
-		parts := strings.Split(line, "=")
-		if len(parts) < 2 {
+		key, val, ok := strings.Cut(line, "=")
+		if !ok {
 			return nil, fmt.Errorf("kvfile: line %d: missing =", n)
 		}
-		m[strings.TrimSpace(parts[0])] = strings.TrimSpace(parts[1])
+		m[strings.TrimSpace(key)] = strings.TrimSpace(val)
 	}
 	return m, nil
 }
