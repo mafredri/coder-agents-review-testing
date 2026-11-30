@@ -12,7 +12,13 @@
 set -eu
 src=$1
 ws=${2:-review}
-make -C "$src" skill-build
+# Checkouts from before coder-agents-review replaced its Makefile with mise
+# tasks still have the Makefile.
+if [ -f "$src/Makefile" ]; then
+	make -C "$src" skill-build
+else
+	mise -C "$src" run skill-build
+fi
 # coder ssh joins its arguments into one command line, run by the remote
 # shell in the workspace's start directory (~/coder in this template), so
 # every remote path starts at ~.
