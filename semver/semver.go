@@ -4,6 +4,7 @@ package semver
 
 import (
 	"cmp"
+	"errors"
 	"fmt"
 	"strconv"
 	"strings"
@@ -95,6 +96,9 @@ func (v Version) NextMinor() Version {
 // returns an error if list is empty or holds a string that is not a
 // version.
 func Latest(list []string) (Version, error) {
+	if len(list) == 0 {
+		return Version{}, errors.New("semver: empty list")
+	}
 	best, err := Parse(list[0])
 	if err != nil {
 		return Version{}, err

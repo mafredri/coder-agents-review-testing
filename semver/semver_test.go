@@ -68,6 +68,12 @@ func TestLatest(t *testing.T) {
 	}
 }
 
+func TestLatestEmpty(t *testing.T) {
+	if _, err := Latest(nil); err == nil {
+		t.Error("Latest(nil) succeeded, want error")
+	}
+}
+
 func mustParse(t *testing.T, s string) Version {
 	t.Helper()
 	v, err := Parse(s)
