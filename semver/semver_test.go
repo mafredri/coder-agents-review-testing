@@ -52,6 +52,12 @@ func TestNextMajor(t *testing.T) {
 	}
 }
 
+func TestNextMinor(t *testing.T) {
+	if got := mustParse(t, "1.4.2").NextMinor().String(); got != "1.5.0" {
+		t.Errorf("NextMinor() = %s, want 1.5.0", got)
+	}
+}
+
 func TestLatest(t *testing.T) {
 	got, err := Latest([]string{"1.0.0", "1.2.0", "1.1.9"})
 	if err != nil {

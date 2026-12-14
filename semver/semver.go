@@ -88,7 +88,7 @@ func (v Version) NextMajor() Version {
 
 // NextMinor returns the next minor release after v.
 func (v Version) NextMinor() Version {
-	return Version{Major: v.Major, Minor: v.Minor + 1, Patch: v.Patch}
+	return Version{Major: v.Major, Minor: v.Minor + 1}
 }
 
 // Latest returns the version with the highest precedence in list. It
