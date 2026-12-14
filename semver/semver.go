@@ -20,20 +20,20 @@ type Version struct {
 }
 
 // Parse parses s, with an optional leading "v", as a semantic version.
-func Parse(s string) (Version, error) {
-	s = strings.TrimPrefix(s, "v")
+func Parse(in string) (Version, error) {
+	s := strings.TrimPrefix(in, "v")
 	core, rest, hasPre := strings.Cut(s, "-")
 	pre, build, _ := strings.Cut(rest, "+")
 
 	parts := strings.Split(core, ".")
 	if len(parts) != 3 {
-		return Version{}, fmt.Errorf("semver: %q: want MAJOR.MINOR.PATCH", s)
+		return Version{}, fmt.Errorf("semver: %q: want MAJOR.MINOR.PATCH", in)
 	}
 	var nums [3]int
 	for i, p := range parts {
 		n, err := strconv.Atoi(p)
 		if err != nil {
-			return Version{}, fmt.Errorf("semver: %q: %w", s, err)
+			return Version{}, fmt.Errorf("semver: %q: %w", in, err)
 		}
 		nums[i] = n
 	}
