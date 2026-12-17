@@ -16,7 +16,7 @@ func Split[T any](s []T, n int) [][]T {
 
 // Count returns how many chunks Split returns for a slice of length l.
 func Count(l, n int) int {
-	return l / n
+	return (l + n - 1) / n
 }
 
 // Flatten joins chunks back into one slice.
