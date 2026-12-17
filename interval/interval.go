@@ -17,7 +17,7 @@ type Interval struct {
 
 // Len returns the number of integers in iv. An empty interval has length 0.
 func (iv Interval) Len() int {
-	return iv.End - iv.Start
+	return max(0, iv.End-iv.Start)
 }
 
 // Contains reports whether x is in iv.
