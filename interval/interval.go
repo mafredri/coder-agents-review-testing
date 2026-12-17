@@ -46,7 +46,7 @@ func Merge(ivs []Interval) []Interval {
 	for _, iv := range ivs[1:] {
 		last := &out[len(out)-1]
 		if iv.Start <= last.End {
-			last.End = iv.End
+			last.End = max(last.End, iv.End)
 			continue
 		}
 		out = append(out, iv)
