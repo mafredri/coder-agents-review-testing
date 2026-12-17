@@ -3,6 +3,7 @@ package interval
 
 import (
 	"fmt"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -41,9 +42,10 @@ func Merge(ivs []Interval) []Interval {
 	if len(ivs) == 0 {
 		return nil
 	}
-	sort.Slice(ivs, func(i, j int) bool { return ivs[i].Start < ivs[j].Start })
-	out := []Interval{ivs[0]}
-	for _, iv := range ivs[1:] {
+	sorted := slices.Clone(ivs)
+	sort.Slice(sorted, func(i, j int) bool { return sorted[i].Start < sorted[j].Start })
+	out := []Interval{sorted[0]}
+	for _, iv := range sorted[1:] {
 		last := &out[len(out)-1]
 		if iv.Start <= last.End {
 			last.End = max(last.End, iv.End)
