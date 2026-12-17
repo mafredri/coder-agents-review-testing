@@ -13,6 +13,7 @@ func (a *Avg) Add(v float64) float64 {
 	a.values = append(a.values, v)
 	a.sum += v
 	if len(a.values) > a.Size {
+		a.sum -= a.values[0]
 		a.values = a.values[1:]
 	}
 	return a.sum / float64(len(a.values))
