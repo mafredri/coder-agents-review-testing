@@ -13,6 +13,9 @@ func (s *Stack) Push(v string) {
 
 // Pop removes and returns the top value. ok is false when the stack is empty.
 func (s *Stack) Pop() (v string, ok bool) {
+	if len(s.items) == 0 {
+		return "", false
+	}
 	v = s.items[len(s.items)-1]
 	s.items = s.items[:len(s.items)-1]
 	return v, true
